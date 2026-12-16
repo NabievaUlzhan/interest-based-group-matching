@@ -132,4 +132,4 @@ The README is treated as a preliminary project description, and the user-flow do
 | NFRs are measurable/testable. | Section 4 and Section 4.1. | Proposed measurement methods and targets; approval/testing pending |
 | Must/Should/Could are used consistently. | Sections 2–4. | Applied; priority approval pending |
 | Interview-supported requirements are distinguished from assumptions. | Section 5. | Completed interview summaries used; recurring themes and individual experiences are distinguished from assumptions |
-| `docs/requirements.md` is created and committed. | Save this file at `docs/requirements.md`. | File prepared; commit pending |
+| `docs/requirements.md` is created and committed. | This file. | Complete |

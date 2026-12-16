@@ -83,7 +83,7 @@
 | **C4 Maintainability** | High: easy to test and explain | High: deterministic and testable | Low: harder to debug and explain |
 | **C5 Fit for the project** | Medium: ignores how informative each tag is and the group's description text | High: works from tag and description text, needs no interaction history | Medium: needs data the new platform does not have |
 
-**Decision:** **TF-IDF + cosine similarity**, with Jaccard as the baseline. A newly launched platform has no interaction history, so approaches based on social graphs or user behavior are not feasible at the MVP stage. TF-IDF vectors built from interest tags and group descriptions can be compared with cosine similarity, and the shared tags can be shown to users (FR-11, explainable ranking). Jaccard is the simple baseline against which TF-IDF is evaluated on labeled example pairs. Neural embeddings are a possible future extension once enough consented data exists.
+**Decision:** **TF-IDF + cosine similarity**, with Jaccard as the baseline. A newly launched platform has no interaction history, so approaches based on social graphs or user behavior are not feasible at the MVP stage. TF-IDF vectors built from interest tags and group descriptions can be compared with cosine similarity, and the shared tags can be shown to users (explainable ranking in the [proposal](proposal.md) MVP scope; suggestions are FR-06). Jaccard is the simple baseline against which TF-IDF is evaluated on labeled example pairs. Neural embeddings are a possible future extension once enough consented data exists.
 
 ---
 
@@ -95,7 +95,7 @@
 | **Backend** | FastAPI (Python) with Pydantic | Typed API, automatic OpenAPI docs, Python ML libraries |
 | **Data access** | SQLAlchemy + Alembic | ORM and database migrations |
 | **Database** | PostgreSQL | Relational integrity for users, groups, events, RSVPs |
-| **Authentication** | JWT (PyJWT), Argon2 password hashing (pwdlib) | Token-based auth, strong salted hashes (NFR-01) |
+| **Authentication** | JWT (PyJWT), Argon2 password hashing (pwdlib) | Token-based auth, strong salted hashes (NFR-03) |
 | **Recommendation** | TF-IDF + cosine similarity (scikit-learn), Jaccard baseline | Works without interaction history, explainable |
 | **Testing** | Pytest, Postman | Unit and API testing |
 | **DevOps** | Git, GitHub Actions, Docker, Docker Compose | Version control, CI, reproducible setup |
