@@ -1,5 +1,7 @@
 # User Interviews
 
+> **Status, 17 December 2026:** first round, four student interviews. The supervisor asked for stronger evidence. Section 6 shows what this round supports and what is missing. The second round is prepared in the [interview guide](interview-guide.md) but has not been conducted.
+
 ## 1. Research Purpose
 
 The purpose of the interviews is to explore how university students meet new people, discover communities, and participate in offline activities based on shared interests. The findings are intended to help identify user needs and inform the requirements for the proposed platform, which aims to connect students with compatible groups and support the organization of offline social activities.
@@ -127,7 +129,38 @@ The interview findings and design recommendations should be classified as follow
 
 A requirement may be relevant to the project even if no participant explicitly requested it. In such cases, its justification should be documented separately, for example through project objectives, technical considerations, or the literature review.
 
-## 6. Limitations
+## 6. Strength of Evidence and Second Round
+
+Counts below are taken from the summaries in Section 3. They are provisional until a team member compares each summary with the original notes.
+
+| Finding | Support in round one | Strength |
+|---|---|---|
+| Finding people with similar interests is difficult | 3 of 4 (P1, P2, P4) | Recurring, small sample |
+| Information comes through several separate channels | 3 of 4 (P1, P2, P4). Only P1's summary says that announcements are easy to miss | Recurring; harm is less clear |
+| Schedules are difficult to match | 2 of 4 (P2, P4) | Recurring, small sample |
+| Joining unfamiliar people feels uncertain | 1 of 4 (P3) | Individual observation |
+| Recent arrivals in a new city have this problem | Not recorded for any participant | **No evidence yet** |
+| Organizers would create groups and events | No organizer interviewed | **No evidence yet** |
+| People would use a separate platform for this | Not asked directly | **No evidence yet** |
+
+### 6.1. Record check for round one
+
+Original notes stay in private team storage. The person who conducted the interview completes this table.
+
+| Participant | Original notes available | Summary matches notes | Checked by, date |
+|---|---|---|---|
+| P1 | To be confirmed | To be confirmed | — |
+| P2 | To be confirmed | To be confirmed | — |
+| P3 | To be confirmed | To be confirmed | — |
+| P4 | To be confirmed | To be confirmed | — |
+
+If the notes for a participant cannot be found, the summary must not be used as evidence.
+
+### 6.2. Next step
+
+Conduct 8 new interviews with newcomers, first-year students, active club members and organizers. Participant types, questions, the note template and decision rules are in the [interview guide](interview-guide.md).
+
+## 7. Limitations
 
 The study is exploratory and focuses on a small number of university students. Four participants, if confirmed, cannot represent the experiences of the entire student population.
 
@@ -139,7 +172,7 @@ Similarly, assumptions and proposed features must not be presented as verified f
 
 These limitations should be considered when interpreting the results and translating them into functional requirements.
 
-## 7. Conclusion
+## 8. Conclusion
 
 The interviews explore how university students meet people with similar interests, discover offline activities, coordinate schedules, and participate in social groups. The analysis considers both recurring challenges and individual experiences that may affect students' willingness or ability to join activities.
 
