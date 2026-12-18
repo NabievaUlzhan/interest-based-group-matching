@@ -4,7 +4,7 @@
 |---|---|
 | Task | IBS-1 — User interviews |
 | Purpose | Strengthen the evidence for the problem, as requested by the supervisor |
-| Status | Used for round two: P5, P6 and P8 answered in writing in December 2026; P7 not yet conducted |
+| Status | Used for round two: P5, P6 and P8 answered in a messenger (text or voice) in December 2026; P7 not yet conducted |
 | Prepared on | 17 December 2026 |
 
 ## 1. What we need to find out
@@ -113,7 +113,7 @@ Organizer interviews (P5, P6) are reported separately: they answer whether group
 ## 7. Completion checklist
 
 - [ ] 4 new interviews completed: 2 organizers, 1 newcomer from another country, 1 first-year student (3 of 4 done; P7 missing)
-- [ ] Original notes kept privately for every participant (Google Drive)
+- [ ] Original answers, including voice messages, kept privately for every participant
 - [ ] Anonymized summaries P5–P8 added to `interviews.md` (P5, P6, P8 added)
 - [x] Results for A1–A4 reported, including counter-evidence
 - [ ] Problem statement and requirements updated where the evidence changed them

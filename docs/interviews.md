@@ -164,14 +164,14 @@ Conduct 4 new interviews: 2 club or event organizers, 1 person who moved to Asta
 
 ### 7.1. Method
 
-Questions from the [interview guide](interview-guide.md) were sent in writing through a messenger, and participants answered in writing in Russian. Each participant agreed that the answers may be used anonymously in the project report. This differs from the guide, which planned live 15–20 minute conversations: written answers allow no follow-up questions, but they keep the participant's exact words. The original answers are stored in private team storage (Google Drive) and are not committed to this repository. Names, contacts and the names of student organizations are omitted.
+Questions from the [interview guide](interview-guide.md) were sent in writing through a messenger. Participants answered in Russian: some in text messages and some in voice messages, which the team transcribed into text. Each participant agreed that the answers may be used anonymously in the project report. This differs from the guide, which planned live 15–20 minute conversations: answers in a messenger allow no follow-up questions during the interview, but they keep the participant's own words. The original answers, including voice messages, are kept privately by the team and are not committed to this repository. Names, contacts and the names of student organizations are omitted.
 
 | ID | Participant type | Answers received | Format |
 |---|---|---|---|
-| P5 | Organizer: team lead of a student organization that runs quizzes, team-building and other student events (about 1.5 years) | December 2026 | Written, messenger |
-| P6 | Organizer: team lead of event volunteers at the university (about 1 year) | December 2026 | Written, messenger |
+| P5 | Organizer: team lead of a student organization that runs quizzes, team-building and other student events (about 1.5 years) | December 2026 | Messenger (text or voice) |
+| P6 | Organizer: team lead of event volunteers at the university (about 1 year) | December 2026 | Messenger (text or voice) |
 | P7 | Moved to Astana from another country | Not conducted; no participant found yet | — |
-| P8 | First-year student who moved to Astana from another city in September 2026 | December 2026 | Written, messenger |
+| P8 | First-year student who moved to Astana from another city in September 2026 | December 2026 | Messenger (text or voice) |
 
 ### 7.2. Summaries
 
@@ -216,7 +216,7 @@ The participant has led university event volunteers for about a year. For the la
 
 ### 7.5. Limitations of Round Two
 
-Three participants, two of them organizers, add evidence but do not show how common the problem is. Written answers did not allow follow-up questions. P8 moved from another city in Kazakhstan, not from another country. Round-one summaries are still to be checked against the original notes (Section 6.1).
+Three participants, two of them organizers, add evidence but do not show how common the problem is. Answers in a messenger did not allow follow-up questions. P8 moved from another city in Kazakhstan, not from another country. Round-one summaries are still to be checked against the original notes (Section 6.1).
 
 ## 8. Limitations
 
