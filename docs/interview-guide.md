@@ -70,6 +70,35 @@ Interview in the language the participant prefers. Russian wording is provided.
 
 Useful follow-ups: "Can you give an example?", "What did you do next?", "Why was that important?"
 
+### Questions sent in round two
+
+Round two was conducted in writing through a messenger, so a shortened version of the questions above was sent. Each message started with a short consent request: participation is voluntary, any question may be skipped, and answers are used anonymously.
+
+**Students and newcomers (P8).** Question 5 of the student list above (choosing a group, A3) was not included, so round two gives no evidence on A3.
+
+| No. | Question as sent | Matches |
+|---:|---|---|
+| 1 | Как давно ты учишься в AITU и откуда ты? Живёшь в Астане давно или переехал(а)? | Q1 |
+| 2 | Вспомни последний раз, когда ты хотел(а) чем-то заняться вместе с другими людьми: спорт, настолки, мероприятие, хобби. Что это было и чем всё закончилось? | Q2 |
+| 3 | Как ты обычно ищешь, куда сходить или с кем? Перечисли, пожалуйста, где именно: чаты, Instagram, друзья, объявления университета и т. д. | Q3 |
+| 4 | Было ли что-то, куда ты хотел(а) пойти, но в итоге не пошёл / не пошла? Какая была главная причина? | Q4 |
+| 5 | Ходил(а) ли ты туда, где никого не знал(а)? Как это было? Если нет, то почему? | Q6 |
+| 6 | Что сейчас уже хорошо работает в том, как ты находишь людей или мероприятия? | Q7 |
+| 7 | Хочешь что-то добавить, о чём мы не спросили? | Q8 |
+
+**Organizers (P5, P6).** Three questions were added to the five above.
+
+| No. | Question as sent | Matches |
+|---:|---|---|
+| 1 | Какие мероприятия или группу вы организуете и как давно? | Added |
+| 2 | Расскажите о последнем мероприятии, которое вы провели. | Q1 |
+| 3 | Как люди узнали о нём и как записывались? Где вы публикуете информацию? | Q2 |
+| 4 | Сколько человек записалось и сколько пришло? Как вы это отслеживаете? | Q3 |
+| 5 | Что в организации отнимает больше всего сил и времени? | Q4 |
+| 6 | Пробовали ли вы другие инструменты (Telegram-боты, Google Forms, Meetup, Instagram и т. д.)? Почему остались на них или отказались? | Q5 |
+| 7 | Как новые люди, которые никого не знают, обычно попадают к вам? Что им мешает прийти? | Added (A4) |
+| 8 | Хотите что-то добавить? | Added |
+
 ## 5. Note template
 
 Copy this block for each interview. Fill it in on the same day.

@@ -131,7 +131,7 @@ A requirement may be relevant to the project even if no participant explicitly r
 
 ## 6. Strength of Evidence and Second Round
 
-Counts below are taken from the summaries in Section 3. They are provisional until a team member compares each summary with the original notes.
+Counts below are taken from the round-one summaries in Section 3. They are provisional until a team member compares each summary with the original notes. Round two (Section 7) adds evidence for the last three rows.
 
 | Finding | Support in round one | Strength |
 |---|---|---|
@@ -139,9 +139,9 @@ Counts below are taken from the summaries in Section 3. They are provisional unt
 | Information comes through several separate channels | 3 of 4 (P1, P2, P4). Only P1's summary says that announcements are easy to miss | Recurring; harm is less clear |
 | Schedules are difficult to match | 2 of 4 (P2, P4) | Recurring, small sample |
 | Joining unfamiliar people feels uncertain | 1 of 4 (P3) | Individual observation |
-| Recent arrivals in a new city have this problem | Not recorded for any participant | **No evidence yet** |
-| Organizers would create groups and events | No organizer interviewed | **No evidence yet** |
-| People would use a separate platform for this | Not asked directly | **No evidence yet** |
+| Recent arrivals in a new city have this problem | Not recorded for any participant | **No evidence in round one.** Round two: P8, who moved from another city (Section 7) |
+| Organizers would create groups and events | No organizer interviewed | **No evidence in round one.** Round two: P5 and P6 describe how they organize now; neither was asked about using a new platform |
+| People would use a separate platform for this | Not asked directly | **No evidence yet**; not asked in round two either |
 
 ### 6.1. Record check for round one
 
@@ -156,15 +156,15 @@ Original notes stay in private team storage. The person who conducted the interv
 
 If the notes for a participant cannot be found, the summary must not be used as evidence.
 
-### 6.2. Next step
+### 6.2. Second round
 
-Conduct 4 new interviews: 2 club or event organizers, 1 person who moved to Astana from another country and 1 first-year student. Participant types, questions, the note template and decision rules are in the [interview guide](interview-guide.md).
+The second round planned 4 new interviews: 2 club or event organizers, 1 person who moved to Astana from another country and 1 first-year student. Three were conducted (Section 7); the interview with a person from another country (P7) remains. Participant types, questions, the note template and decision rules are in the [interview guide](interview-guide.md).
 
 ## 7. Second Round (December 2026)
 
 ### 7.1. Method
 
-Questions from the [interview guide](interview-guide.md) were sent in writing through a messenger. Participants answered in Russian: some in text messages and some in voice messages, which the team transcribed into text. Each participant agreed that the answers may be used anonymously in the project report. This differs from the guide, which planned live 15–20 minute conversations: answers in a messenger allow no follow-up questions during the interview, but they keep the participant's own words. The original answers, including voice messages, are kept privately by the team and are not committed to this repository. Names, contacts and the names of student organizations are omitted.
+A shortened written version of the questions in the [interview guide](interview-guide.md) was sent through a messenger; the exact questions are listed in the guide under "Questions sent in round two". The question about choosing a group (A3) was not included. Participants answered in Russian: some in text messages and some in voice messages, which the team transcribed into text. Each participant agreed that the answers may be used anonymously in the project report. This differs from the guide, which planned live 15–20 minute conversations: answers in a messenger allow no follow-up questions during the interview, but they keep the participant's own words. The original answers, including voice messages, are kept privately by the team and are not committed to this repository. Names, contacts and the names of student organizations are omitted.
 
 | ID | Participant type | Answers received | Format |
 |---|---|---|---|
@@ -199,7 +199,7 @@ The participant has led university event volunteers for about a year. For the la
 |---|---|---|---|---|
 | A1. People miss offline activities because they cannot find suitable company | ✅ skating and volleyball missed; "nobody to go with" named as the main reason | P1, P2, P4 | P5: some people come alone and need a team | Supported: 4 of 5 students. The strongest evidence so far |
 | A2. Information about groups and activities is hard to find | ✅ events lost in a busy chat; mailings not read | P1, P2, P4 | P5 ✅ several chats plus a form, manual work; P6 ❌ one chat is enough | Supported for students (4 of 5). For organizers it depends on the activity |
-| A3. Shared interests matter when choosing a group | ⚪ not discussed directly | Not recorded | ⚪ | No evidence yet. Must be tested in the recommendation evaluation |
+| A3. Shared interests matter when choosing a group | ⚪ not asked in round two | Not recorded | ⚪ | No evidence yet. Must be tested in the recommendation evaluation |
 | A4. Uncertainty about strangers stops people from attending | ✅ never goes where he knows nobody | P3 | P5 ✅ newcomers ask whether they can come alone; P6 ❌ no problem with new people | Partly supported: 2 of 5 students, and one organizer reports it |
 
 **Organizers.** P5 confirms the problem from the organizer's side: several channels, manual registration, about 30% of registered people did not come, and newcomers are uncertain about coming alone. P6 contradicts it: one chat is enough and demand exceeds places. The difference is explained by motivation: P6's volunteers receive social GPA points, while P5's events are voluntary leisure. This suggests that the platform is more relevant to voluntary interest-based activities than to activities with external rewards.
@@ -216,11 +216,11 @@ The participant has led university event volunteers for about a year. For the la
 
 ### 7.5. Limitations of Round Two
 
-Three participants, two of them organizers, add evidence but do not show how common the problem is. Answers in a messenger did not allow follow-up questions. P8 moved from another city in Kazakhstan, not from another country. Round-one summaries are still to be checked against the original notes (Section 6.1).
+Three participants, two of them organizers, add evidence but do not show how common the problem is. Answers in a messenger did not allow follow-up questions, and the question about choosing a group (A3) was not asked. P8 moved from another city in Kazakhstan, not from another country. Round-one summaries are still to be checked against the original notes (Section 6.1).
 
 ## 8. Limitations
 
-The study is exploratory and focuses on a small number of university students. Four participants, if confirmed, cannot represent the experiences of the entire student population.
+The study is exploratory. It includes seven participants: five students (P1–P4, P8) and two organizers (P5, P6). They cannot represent the experiences of the entire student population, and no person who moved from another country has been interviewed yet.
 
 The reliability of the findings depends on the accuracy and completeness of the interview records. Summaries written in the researcher's own words are acceptable when they preserve the participants' intended meaning.
 
@@ -234,4 +234,4 @@ These limitations should be considered when interpreting the results and transla
 
 The interviews explore how university students meet people with similar interests, discover offline activities, coordinate schedules, and participate in social groups. The analysis considers both recurring challenges and individual experiences that may affect students' willingness or ability to join activities.
 
-The findings can inform the evaluation of existing functional requirements, including group discovery (FR-05), group recommendations (FR-06), event information (FR-07), event creation (FR-08), event participation (FR-09), and registration management (FR-10).
+Round two strengthens the evidence that students miss activities because they have no company (A1) and that information is scattered (A2), and shows that one organizer does not have these problems (P6). The findings can inform the evaluation of existing functional requirements, including group discovery (FR-05), group recommendations (FR-06), event information (FR-07), event creation (FR-08), event participation (FR-09), and registration management (FR-10).
