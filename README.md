@@ -80,11 +80,12 @@ Interviews, literature analysis, diagrams, documentation, reviews, and superviso
 
 **Stage:** Research, planning, and preliminary system/UI design. Application implementation has not started on `main`.
 
-| Area | Status on 17 December 2026 |
+| Area | Status on 18 December 2026 |
 | --- | --- |
 | Documentation | The documents listed below are merged into `main`. Merged does not mean approved by the supervisor. |
-| User research | Four student interviews are summarized. Stronger evidence is needed, as the supervisor requested. |
-| Matching algorithm | TF-IDF with cosine similarity is planned, with Jaccard as the baseline. No evaluation has been run. |
+| Literature review | 14 sources analysed from abstracts and publication records. The full texts have not yet been read. |
+| User research | Round one: four student interviews. Round two, requested by the supervisor: two organizers and one first-year student who moved from another city; an interview with a person from another country is still planned. |
+| Matching algorithm | TF-IDF with cosine similarity is planned, with Jaccard as the baseline. The evaluation protocol (dataset, relevance ratings, metrics and decision rule) is defined in the evaluation plan, Section 8. No evaluation has been run. |
 | UI design | A clickable Figma prototype exists. It uses fictional data and preset transitions. |
 | Application | Frontend, backend, database, automated tests, and deployment are not implemented. |
 
@@ -93,8 +94,9 @@ Interviews, literature analysis, diagrams, documentation, reviews, and superviso
 | Document | Content |
 | --- | --- |
 | [Proposal](docs/proposal.md) | Problem, aim, objectives, and MVP scope |
-| [User interviews](docs/interviews.md) | Interview method, summaries, and limitations |
-| [Literature review](docs/literature-review.md) | Analysis of 14 research sources |
+| [User interviews](docs/interviews.md) | Interview method, summaries of two rounds, results by assumption, and limitations |
+| [Interview guide](docs/interview-guide.md) | Questions and rules for the second interview round |
+| [Literature review](docs/literature-review.md) | Analysis of 14 research sources (abstract level) |
 | [Existing systems](docs/existing-systems.md) | Comparison of Meetup, Discord, BFF, and Eventbrite |
 | [Technology comparison](docs/technology-comparison.md) | Alternatives and reasons for the proposed stack |
 | [Requirements](docs/requirements.md) | Functional and non-functional requirements |
