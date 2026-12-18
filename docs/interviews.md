@@ -1,6 +1,6 @@
 # User Interviews
 
-> **Status, 17 December 2026:** first round, four student interviews. The supervisor asked for stronger evidence. Section 6 shows what this round supports and what is missing. The second round is prepared in the [interview guide](interview-guide.md) but has not been conducted.
+> **Status, December 2026:** round one has four student interviews (P1–P4). Round two, requested by the supervisor, has three of four planned interviews: two organizers (P5, P6) and one first-year student who moved from another city (P8). The interview with a person who moved from another country (P7) has not been conducted yet. Round-two results are in Section 7.
 
 ## 1. Research Purpose
 
@@ -158,9 +158,67 @@ If the notes for a participant cannot be found, the summary must not be used as 
 
 ### 6.2. Next step
 
-Conduct 8 new interviews with newcomers, first-year students, active club members and organizers. Participant types, questions, the note template and decision rules are in the [interview guide](interview-guide.md).
+Conduct 4 new interviews: 2 club or event organizers, 1 person who moved to Astana from another country and 1 first-year student. Participant types, questions, the note template and decision rules are in the [interview guide](interview-guide.md).
 
-## 7. Limitations
+## 7. Second Round (December 2026)
+
+### 7.1. Method
+
+Questions from the [interview guide](interview-guide.md) were sent in writing through a messenger, and participants answered in writing in Russian. Each participant agreed that the answers may be used anonymously in the project report. This differs from the guide, which planned live 15–20 minute conversations: written answers allow no follow-up questions, but they keep the participant's exact words. The original answers are stored in private team storage (Google Drive) and are not committed to this repository. Names, contacts and the names of student organizations are omitted.
+
+| ID | Participant type | Answers received | Format |
+|---|---|---|---|
+| P5 | Organizer: team lead of a student organization that runs quizzes, team-building and other student events (about 1.5 years) | December 2026 | Written, messenger |
+| P6 | Organizer: team lead of event volunteers at the university (about 1 year) | December 2026 | Written, messenger |
+| P7 | Moved to Astana from another country | Not conducted; no participant found yet | — |
+| P8 | First-year student who moved to Astana from another city in September 2026 | December 2026 | Written, messenger |
+
+### 7.2. Summaries
+
+#### P8 — First-Year Student, Moved from Another City
+
+The participant moved to Astana about four months ago. He recently wanted to go ice skating and suggested it to classmates. They agreed at first, but one had a deadline, one went home for the weekend and one did not reply. He did not go alone, so he did not go at all. A beginner volleyball session was missed for the same reason. He named the main reason directly: there was nobody to go with.
+
+He finds activities through the stream's Telegram chat, Instagram accounts such as a city events page, and university mailings. In the general chat there are so many messages that an event is often over before he reaches it, and he admits that he hardly reads university mailings. He has never gone to an activity where he knew nobody: he expects that everyone else already knows each other and he would stand alone. In his home city he had friends to go out with; in Astana he does not have such a circle yet. What works now is an invitation from classmates: if someone is already going, he will go too. He added that it would help to see who else is going.
+
+#### P5 — Organizer of Student Events
+
+The participant has led a student organization for about 1.5 years. The last event was a quiz for teams of five to six people in a university classroom. It was announced in the organization's Telegram chat and forwarded by group leaders to stream chats. Registration was through a Google Form where a person could name a team or write that they were looking for one.
+
+About 50 people registered and about 35 came. Attendance is checked manually against the form at the entrance; some people cancel at the last moment and some do not come and do not write. Most effort goes into gathering people, reminding them, and answering the same private questions: where, at what time, and whether one can come alone without a team. People who come alone are assigned to teams on the spot by the organizer. A Telegram registration bot was tried and abandoned because nobody could maintain it. New people mostly learn about events from friends or stream chats; according to the organizer, they worry that everyone else will come with their own company. He suggested that people without a team could find teammates before the event.
+
+#### P6 — Organizer of Event Volunteers
+
+The participant has led university event volunteers for about a year. For the last event, a conference, 20 volunteers were needed. Requests are posted in the volunteers' Telegram chat, and the first people to reply are selected. More than 40 people applied, so there were not enough places, and almost everyone selected came (one or two did not). Students are motivated because volunteering gives points for the social GPA. Most effort goes into assigning tasks and recording who actually worked so that points are counted. No other tools were tried: the chat works. New people find the chat through friends or curators, and the organizer sees no problem with attracting new people.
+
+### 7.3. Results by Assumption
+
+✅ supports with a real example; ❌ contradicts; ⚪ no evidence.
+
+| Assumption | P8 | Round one | Organizers | Result |
+|---|---|---|---|---|
+| A1. People miss offline activities because they cannot find suitable company | ✅ skating and volleyball missed; "nobody to go with" named as the main reason | P1, P2, P4 | P5: some people come alone and need a team | Supported: 4 of 5 students. The strongest evidence so far |
+| A2. Information about groups and activities is hard to find | ✅ events lost in a busy chat; mailings not read | P1, P2, P4 | P5 ✅ several chats plus a form, manual work; P6 ❌ one chat is enough | Supported for students (4 of 5). For organizers it depends on the activity |
+| A3. Shared interests matter when choosing a group | ⚪ not discussed directly | Not recorded | ⚪ | No evidence yet. Must be tested in the recommendation evaluation |
+| A4. Uncertainty about strangers stops people from attending | ✅ never goes where he knows nobody | P3 | P5 ✅ newcomers ask whether they can come alone; P6 ❌ no problem with new people | Partly supported: 2 of 5 students, and one organizer reports it |
+
+**Organizers.** P5 confirms the problem from the organizer's side: several channels, manual registration, about 30% of registered people did not come, and newcomers are uncertain about coming alone. P6 contradicts it: one chat is enough and demand exceeds places. The difference is explained by motivation: P6's volunteers receive social GPA points, while P5's events are voluntary leisure. This suggests that the platform is more relevant to voluntary interest-based activities than to activities with external rewards.
+
+### 7.4. Implications
+
+| Finding | Effect on the project |
+|---|---|
+| Users go when they know that someone else is going (P8), and newcomers fear coming alone (P5, P8) | Consider showing the number of registered participants on an event page (FR-07). Showing names needs a privacy decision (NFR-04) |
+| Some people register as "looking for a team" (P5) | Consider an option to mark "coming alone / looking for company" at registration. Needs a scope decision |
+| About 50 registered, about 35 came (P5) | Supports a clear registration status and an easy cancellation (FR-09, FR-10). Reminders remain outside the MVP |
+| One chat already works for volunteers (P6) | Volunteering with social GPA points is not a target use case. Record existing chats as the current process in the comparison |
+| No interview with a person from another country yet | The claim about international newcomers remains unsupported |
+
+### 7.5. Limitations of Round Two
+
+Three participants, two of them organizers, add evidence but do not show how common the problem is. Written answers did not allow follow-up questions. P8 moved from another city in Kazakhstan, not from another country. Round-one summaries are still to be checked against the original notes (Section 6.1).
+
+## 8. Limitations
 
 The study is exploratory and focuses on a small number of university students. Four participants, if confirmed, cannot represent the experiences of the entire student population.
 
@@ -172,7 +230,7 @@ Similarly, assumptions and proposed features must not be presented as verified f
 
 These limitations should be considered when interpreting the results and translating them into functional requirements.
 
-## 8. Conclusion
+## 9. Conclusion
 
 The interviews explore how university students meet people with similar interests, discover offline activities, coordinate schedules, and participate in social groups. The analysis considers both recurring challenges and individual experiences that may affect students' willingness or ability to join activities.
 

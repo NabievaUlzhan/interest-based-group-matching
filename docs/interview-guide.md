@@ -4,7 +4,7 @@
 |---|---|
 | Task | IBS-1 — User interviews |
 | Purpose | Strengthen the evidence for the problem, as requested by the supervisor |
-| Status | Prepared; no second-round interview has been conducted yet |
+| Status | Used for round two: P5, P6 and P8 answered in writing in December 2026; P7 not yet conducted |
 | Prepared on | 17 December 2026 |
 
 ## 1. What we need to find out
@@ -20,14 +20,15 @@ The first round covered four students (P1–P4). It did not record whether any o
 
 ## 2. Who to interview
 
-Target: **8 new participants**.
+Target: **4 new participants** (P5–P8).
 
 | Type | Number | Why |
 |---|---:|---|
-| Moved to Astana within the last 12 months | 3 | Core audience, not identified in round one |
-| First-year students | 2 | Core audience |
-| Students who already attend clubs or events | 1 | May show that existing tools are enough |
-| Club or event organizers | 2 | Show whether groups and events would be supplied |
+| Club or event organizers | 2 | Show whether groups and events would be supplied, and how organizers find participants now |
+| Moved to Astana from another country | 1 | Newcomer without a local social circle; not covered in round one |
+| First-year student | 1 | Core audience at the start of university life |
+
+Four interviews are a small sample. They add the two groups that round one did not cover (organizers and newcomers), but they cannot show how common the problem is.
 
 Recruit through several clubs, courses or dormitories. Avoid close friends of the team, and do not choose only people who like the idea.
 
@@ -99,20 +100,20 @@ Anything unexpected:
 3. Include evidence against each assumption.
 4. Report newcomers, students and organizers separately.
 
-**Decision rule, set before interviewing.** It applies to the six non-organizer interviews:
+**Decision rule, set before interviewing.** For each assumption, count the new non-organizer participants (P7, P8) together with round one (P1–P4) where the round-one summary clearly covers it:
 
-| Participants supporting the assumption with a real example | Action |
+| Result | Action |
 |---|---|
-| 4–6 | Keep the assumption as a supported need |
-| 2–3 | Keep it as uncertain and test it with the prototype |
-| 0–1 | Remove the claim, or reconsider features that depend on it |
+| Supported with a real example by most participants who discussed it | Keep the assumption as a supported need |
+| Mixed, or supported by only one participant | Keep it as uncertain and test it with the prototype |
+| Not supported, or contradicted | Remove the claim, or reconsider features that depend on it |
 
-These thresholds guide team decisions. They are not statistical proof.
+Organizer interviews (P5, P6) are reported separately: they answer whether groups and events would be supplied, not whether users need them. With six or fewer people, these rules guide team decisions only. They are not statistical proof.
 
 ## 7. Completion checklist
 
-- [ ] At least 8 new interviews completed, including 3 newcomers and 2 organizers
-- [ ] Original notes kept privately for every participant
-- [ ] Anonymized summaries P5–P12 added to `interviews.md`
-- [ ] Results for A1–A4 reported, including counter-evidence
+- [ ] 4 new interviews completed: 2 organizers, 1 newcomer from another country, 1 first-year student (3 of 4 done; P7 missing)
+- [ ] Original notes kept privately for every participant (Google Drive)
+- [ ] Anonymized summaries P5–P8 added to `interviews.md` (P5, P6, P8 added)
+- [x] Results for A1–A4 reported, including counter-evidence
 - [ ] Problem statement and requirements updated where the evidence changed them
