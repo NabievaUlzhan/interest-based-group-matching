@@ -4,9 +4,9 @@
 |---|---|
 | Project | Development of a Platform for Interest-Based Group Matching and Offline Social Activities |
 | Task | U4 — Design Verification and Evaluation Plan |
-| Team | Fariza — Backend Developer; Syndaly Yerzhan — Frontend Developer; Ulzhan — Full-stack Developer / QA |
+| Team | Arstanbek Fariza — Backend Developer; Yerzhan Syndaly — Frontend Developer; Nabieva Ulzhan — Full-stack Developer / QA |
 | Status | Proposed plan; execution pending implementation |
-| Prepared on | 24 October 2026 |
+| Prepared on | 24 October 2026; Section 8 revised 17 December 2026 after supervisor feedback |
 
 ## 1. Purpose
 
@@ -129,58 +129,152 @@ Record browser/version, actual viewport dimensions, screenshots for defects, and
 
 ## 8. Recommendation Evaluation
 
-### 8.1 Methods to compare
+**In short:** students choose their interests and then say which groups from a fixed list they would join. Each algorithm ranks the same groups without seeing those answers. We then check how many of its top five suggestions the student actually wanted.
 
-**Baseline — Jaccard similarity.** Represent a user's interests and a group's interest tags as sets. For non-empty sets, compute:
+The sample sizes and thresholds in this section are **proposals for supervisor approval**. No evaluation has been run and no result is claimed.
 
-\[
+### 8.1 Questions and methods
+
+1. **Relevance:** does TF-IDF with cosine similarity suggest more relevant groups than simple tag overlap?
+2. **Source of any gain:** does a difference come from TF-IDF weighting or from the extra description text?
+3. **Exposure:** do a few groups take most of the top-five places?
+
+| Method | User input | Group input | Role |
+|---|---|---|---|
+| **R — Random** | None | None | Sanity check: a useful method must beat it |
+| **A — Jaccard** | Interest tags | Interest tags | **Baseline** |
+| **B — TF-IDF + cosine, tags only** | Interest tags | Interest tags | Isolates the effect of term weighting |
+| **C — TF-IDF + cosine, tags and description** | Interest tags and their label words | Interest tags and description words | **Candidate** for the MVP |
+
+Method B is needed because A and C differ in two ways: the formula and the input text. Without B, we could not explain why C performs better or worse.
+
+**Jaccard.** For user interests $U$ and group tags $G$:
+
+$$
 J(U,G)=\frac{|U\cap G|}{|U\cup G|}
-\]
+$$
 
-where \(U\) is the set of user interests and \(G\) is the set of group tags. A larger score means a larger proportion of shared tags relative to the union. If both sets are empty, define the score as 0 for this evaluation to avoid treating absence of information as a strong match. If either set is empty, the score is 0. Rank groups by descending score and use a documented stable tie-breaker, such as group ID, so repeated runs are reproducible.
+If either set is empty, the score is 0.
 
-**Candidate — TF-IDF with cosine similarity.** Build a text representation for each user profile from their saved interest labels and for each group from its interest tags and approved descriptive text. Fit TF-IDF using only the defined evaluation corpus, transform user and group text into vectors, and compute cosine similarity between each user vector and each group vector. Rank groups by descending similarity and use the same tie-breaker as the baseline. Record the corpus, preprocessing, tokenization, TF-IDF configuration, and any text fields included. Do not include private data or test-set relevance labels in ranking inputs.
+**TF-IDF with cosine similarity.** Each tag is one token, so "board games" becomes `board_games`. For method C, description text is lowercased and English stop words are removed. IDF is fitted on the group catalogue only. User and group vectors are compared with cosine similarity.
 
-The candidate method is a hypothesis to evaluate, not an assumed improvement. If the implementation uses different text fields or preprocessing, document that difference before running the comparison.
+**Rules for all methods.** Sort by descending score and break ties by group ID. Methods A–C never recommend a group with a score of 0. Relevance answers are never an input. All groups use one language (English) in the first evaluation; mixed Kazakh, Russian and English text is a known limitation.
 
 ### 8.2 Relevance labels and evaluation dataset
 
-Prepare a fixed evaluation set of user profiles and candidate groups. For each user, obtain relevance labels for candidate groups using a documented procedure—for example, a participant's explicit relevance judgment or an independently reviewed rubric based on stated interests and group descriptions. Define what counts as relevant before scoring. Keep the same users, candidate groups, relevance labels, and eligibility rules for both methods.
+| Item | Proposed design |
+|---|---|
+| Groups | 30 realistic groups across at least 8 interest categories, each with 2–5 tags and a 2–3 sentence description |
+| Participants | 20 students or recent arrivals in Astana (minimum 12), outside the project team |
+| Pilot | 3 additional participants, used to fix unclear wording and settings, then excluded from the results |
+| Labels | Every participant rates every group: 20 × 30 = 600 judgments |
 
-Separate algorithm inputs from relevance labels. Avoid using the same label as both an input feature and the ground truth. Document dataset size, how profiles/groups were selected, who assigned labels, any disagreements and resolution, and limitations. If there are too few judged relevant groups for a user, mark that user's Recall@5 as not defined for the aggregate and report the exclusion rule transparently; do not silently treat it as zero.
+**Collection procedure**
+
+1. The participant gives consent and receives an anonymous ID (E01, E02, …). No name or contact is stored with the answers.
+2. The participant chooses 3–8 interests from the same tag list as the application.
+3. The participant sees all 30 groups in random order, without scores or any sign of what an algorithm chose.
+4. For each group the participant answers: "Would you consider joining this group?" **2 = yes, 1 = maybe, 0 = no.**
+5. The dataset is frozen before any method is run on it.
+
+**Relevant means a rating of 2.** The analysis is repeated with ratings 1 and 2 counted as relevant, to check that the conclusion does not depend on this choice.
+
+Rating every group avoids missing labels: a suggestion is never counted as wrong only because nobody rated it. The ratings express stated interest, not attendance.
 
 ### 8.3 Metrics
 
-For each evaluated user, let \(Top5(u)\) be the first five eligible groups returned by the method, and let \(Rel(u)\) be the set of groups judged relevant to that user.
+For user $u$, $Top5(u)$ is the list of up to five suggestions and $Rel(u)$ is the set of relevant groups.
 
-**Precision@5** measures the proportion of the top five recommendations that are relevant:
+| Metric | Question it answers | Definition |
+|---|---|---|
+| **Precision@5** (primary) | How many of the five places hold a group the user wants? | $\lvert Top5(u)\cap Rel(u)\rvert / 5$ |
+| **Recall@5** | How many of all wanted groups were found? | $\lvert Top5(u)\cap Rel(u)\rvert / \lvert Rel(u)\rvert$ |
+| **nDCG@5** | Are the best groups placed first? | DCG@5 divided by the DCG@5 of the ideal order, using ratings 0–2 |
+| **Coverage@5** | How much of the catalogue is shown to anyone? | Groups appearing in at least one top five / all groups |
+| **Largest share** | Does one group dominate? | Share of users whose top five contains the most frequently suggested group |
 
-\[
-P@5(u)=\frac{|Top5(u)\cap Rel(u)|}{5}
-\]
+$$
+DCG@5=\sum_{i=1}^{5}\frac{2^{rating_i}-1}{\log_2(i+1)}
+$$
 
-If fewer than five eligible groups exist, use the number actually returned as the denominator and report this convention. If no groups are returned, Precision@5 is 0 for that user and the empty result is separately counted.
+**Conventions**
 
-**Recall@5** measures the proportion of all judged relevant eligible groups retrieved in the top five:
+- Precision always divides by 5. A method that returns fewer suggestions leaves empty places and gains no advantage.
+- Users with no relevant group are excluded from mean Recall@5. Users who rate every group 0 are excluded from mean nDCG@5. Both counts are reported.
+- If a user has fewer than five relevant groups, Precision@5 cannot reach 1. The average best possible Precision@5 is therefore reported beside the result.
+- Results are averaged per user, so every participant has equal weight.
+- For Random, the expected Precision@5 equals the share of relevant groups in the catalogue.
 
-\[
-R@5(u)=\frac{|Top5(u)\cap Rel(u)|}{|Rel(u)|}
-\]
+### 8.4 Worked example
 
-Recall@5 is undefined when \(|Rel(u)|=0\); report the number of such users and exclude them from the mean Recall@5 rather than dividing by zero. Report macro-averaged Precision@5 and Recall@5 across eligible users, alongside the number of users evaluated, the number with no relevant groups, and the per-user scores or score distribution. Use identical eligibility rules for both methods.
+This example uses **invented data** to show the calculation. It is not a result. The user selected `board_games`, `hiking` and `photography`. The table compares methods A and B.
 
-### 8.4 Comparison procedure
+| Group | Tags | Rating | Jaccard (A) | TF-IDF cosine (B) |
+|---|---|---:|---:|---:|
+| G1 | board_games, strategy | 2 | 0.250 | 0.321 |
+| G2 | hiking, photography, travel, nature | 2 | 0.400 | 0.516 |
+| G3 | photography | 1 | 0.333 | 0.634 |
+| G4 | board_games, hiking, movies, music, cooking | 1 | 0.333 | 0.437 |
+| G5 | football, fitness | 0 | 0.000 | 0.000 |
+| G6 | hiking, fitness | 2 | 0.250 | 0.357 |
+| G7 | music, movies | 0 | 0.000 | 0.000 |
+| G8 | board_games, movies | 2 | 0.250 | 0.387 |
 
-1. Freeze and describe the evaluation dataset and relevance-labeling procedure.
-2. Implement and unit-test Jaccard similarity, including empty sets, identical sets, disjoint sets, and ties.
-3. Implement and unit-test the TF-IDF/cosine pipeline, including empty text and deterministic ranking.
-4. Run both methods over the same user profiles and candidate groups.
-5. Save ranked top-five outputs, per-user metrics, macro averages, and the configuration used.
-6. Compare Precision@5 and Recall@5 for the two methods. Report differences descriptively; do not claim statistical significance unless an appropriate analysis is specified and performed.
-7. Inspect examples where rankings differ and note possible limitations, including sparse interests, tag quality, short text, popularity effects, and the small evaluation sample.
-8. If the dataset or method changes, record a new run rather than overwriting prior results without traceability.
+For G2, two tags are shared and the union has five tags, so Jaccard is 2/5 = 0.400. The relevant groups are G1, G2, G6 and G8.
 
-No recommendation scores, measured accuracy, or superiority claim is supplied in this plan. Those results must be filled in only after the methods have been implemented and the evaluation has been run.
+| Method | Top five, in order | Precision@5 | Recall@5 | nDCG@5 |
+|---|---|---:|---:|---:|
+| A — Jaccard | G2, G3, G4, G1, G6 | 3/5 = 0.60 | 3/4 = 0.75 | 0.816 |
+| B — TF-IDF | G3, G2, G4, G8, G6 | 3/5 = 0.60 | 3/4 = 0.75 | 0.724 |
+
+Precision and Recall are equal, but Jaccard places a fully relevant group first and scores higher on nDCG. The example shows two things: nDCG adds information, and TF-IDF is not automatically better.
+
+TF-IDF values were calculated with scikit-learn `TfidfVectorizer` defaults (smoothed IDF, L2 normalization), with each tag as one token and IDF fitted on the eight groups.
+
+### 8.5 Decision rule
+
+The rule is fixed before results are seen:
+
+| Outcome on the frozen dataset | Decision |
+|---|---|
+| Mean Precision@5 of C is at least 0.05 higher than A, C is better for more users than it is worse, and mean nDCG@5 is not lower | Use C in the MVP |
+| Any other outcome, with A better than Random | Use A: it is simpler and easier to explain |
+| Neither A nor C is better than Random on mean Precision@5 | Do not present suggestions as personalized; keep search and browsing, and revise the tags |
+
+**Proposed quality target for the selected method:** mean Precision@5 of at least 0.60, meaning about three of five suggestions are relevant. If the average best possible Precision@5 is below 0.60, the target must be reconsidered openly and both values reported.
+
+The paired difference in Precision@5 is reported with a 95% bootstrap confidence interval over users. With about 20 participants the interval may be wide. If it includes 0, the report must say that the evidence for a difference is inconclusive, even when the rule selects C.
+
+Exposure does not decide the winner. If one group appears in more than half of all top-five lists, the team inspects the cause and reports it.
+
+### 8.6 Procedure and evidence
+
+1. Obtain supervisor approval for the sample, rating question, metrics and thresholds.
+2. Write the 30 groups and run the pilot.
+3. Collect and freeze the ratings.
+4. Unit-test the methods (empty, identical and disjoint sets, ties, empty text) and the metrics (including the example in Section 8.4).
+5. Run R, A, B and C on the same frozen data. Use a recorded random seed.
+6. Save top-five lists, per-user metrics, averages, configuration and commit ID.
+7. Review at least five users for whom A and C differ most, and describe why.
+8. Apply the decision rule and report limitations. Any later change is recorded as a new run.
+
+### 8.7 What this evaluation cannot show
+
+- A small convenience sample does not represent all students or newcomers.
+- Stated interest does not prove that a person will join a group or attend an event.
+- Matching interests does not prove that a group is safe, friendly or active.
+- Invented group descriptions may be cleaner than real ones.
+
+After the MVP works, the usability test will also ask whether participants understand why a group was suggested.
+
+### 8.8 Basis in the literature
+
+- Set overlap and TF-IDF with cosine similarity are established content-based options, and P@n and Recall@n are common ranking metrics: [Castells and Jannach (2023)](https://arxiv.org/pdf/2302.02579).
+- Content features suit new users and items without interaction history: [Zhang et al. (2025)](https://arxiv.org/pdf/2501.01945).
+- Beyond-accuracy qualities are rarely assessed in evaluation research, which motivates reporting exposure: [Bauer et al. (2024)](https://doi.org/10.1145/3629170).
+- Catalogue coverage is used in work on popularity bias: [Klimashevskaia et al. (2024)](https://doi.org/10.1007/s11257-024-09406-0).
+
+These points come from the [literature review](literature-review.md), which is based on abstracts and publication records; the full texts have not yet been read. The sample size, rating scale, 0.05 margin and 0.60 target are project decisions, not values taken from these sources.
 
 ## 9. Performance, Usability, and Reliability Measurements
 
@@ -190,7 +284,7 @@ No recommendation scores, measured accuracy, or superiority claim is supplied in
 | Usability | Task completion rate without moderator assistance; errors; requests for help; qualitative feedback | Participants, recruitment, tasks, device, moderator protocol, and sample size | Pending working prototype and study |
 | State consistency | Count of mismatches across API/database/UI after register, cancel, join, edit, retry, and reload scenarios | Scenario, initial state, final server state, and screenshots/logs | Pending integration tests |
 | Responsive UI | Pass/fail per core screen at each viewport | Browser/version, OS, viewport, screen and defect notes | Pending implementation |
-| Recommendation quality | Macro Precision@5 and Recall@5 for Jaccard and TF-IDF/cosine | Dataset, relevance labels, candidate set, configuration, user count, exclusions | Pending recommendation implementation and evaluation |
+| Recommendation quality | Mean Precision@5, Recall@5, nDCG@5 and exposure for Random, Jaccard and both TF-IDF variants (Section 8) | Dataset, relevance labels, candidate set, configuration, user count, exclusions | Pending recommendation implementation and evaluation |
 | Security | Number and severity of failed authorization, validation, privacy, and error-handling checks | Test account/role, request, expected outcome, actual response, and evidence | Pending API implementation and security tests |
 
 The requirements document proposes a performance target of p95 ≤ 2 seconds for group/event list and detail requests at up to 20 simulated concurrent users, and a usability target of at least 80% of task attempts completed without moderator intervention. These are **proposed targets, not results**; confirm them with the team/supervisor before using them as pass/fail thresholds. Apply the same environment and conditions when comparing repeated runs.
@@ -224,10 +318,10 @@ The team may recommend a verification cycle complete when:
 
 | Acceptance criterion | Evidence in this document | Status |
 |---|---|---|
-| Test cases cover registration, authentication, interests, recommendations, events, and RSVP. | Section 4, TC-F01–TC-F15. | Defined; execution pending |
+| Test cases cover registration, authentication, interests, recommendations, events, and RSVP. | Section 4, TC-F01–TC-F16. | Defined; execution pending |
 | Each test case includes steps and an expected result. | Functional and security/integration case tables. | Defined; execution pending |
 | Metrics and measurement conditions are documented. | Sections 3, 7, 8, and 9. | Defined; measurement pending implementation |
 | Jaccard is the baseline and TF-IDF with cosine similarity is the candidate. | Section 8.1. | Defined; implementation/evaluation pending |
-| Precision@5 and Recall@5 are specified. | Section 8.3. | Defined; evaluation pending |
+| Precision@5 and Recall@5 are specified. | Section 8.3, with nDCG@5 and a worked example in Section 8.4. | Defined; evaluation pending |
 | No unmeasured results are presented as completed results. | Status labels throughout; Section 10. | No test outcomes claimed |
-| `docs/evaluation-plan.md` is created. | Save this file as `docs/evaluation-plan.md`. | File prepared; commit pending |
+| `docs/evaluation-plan.md` is created. | This file. | Done |
