@@ -4,7 +4,7 @@
 |---|---|
 | Project | Development of a Platform for Interest-Based Group Matching and Offline Social Activities |
 | Task | U4 — Design Verification and Evaluation Plan |
-| Team | Fariza — Backend Developer; Syndaly Yerzhan — Frontend Developer; Ulzhan — Full-stack Developer / QA |
+| Team | Arstanbek Fariza — Backend Developer; Yerzhan Syndaly — Frontend Developer; Nabieva Ulzhan — Full-stack Developer / QA |
 | Status | Proposed plan; execution pending implementation |
 | Prepared on | 24 October 2026; Section 8 revised 17 December 2026 after supervisor feedback |
 
@@ -269,12 +269,12 @@ After the MVP works, the usability test will also ask whether participants under
 
 ### 8.8 Basis in the literature
 
-- Set overlap and TF-IDF with cosine similarity are established content-based options, and P@n, Recall@n and nDCG are common ranking metrics: [Castells and Jannach (2023)](https://arxiv.org/pdf/2302.02579).
+- Set overlap and TF-IDF with cosine similarity are established content-based options, and P@n and Recall@n are common ranking metrics: [Castells and Jannach (2023)](https://arxiv.org/pdf/2302.02579).
 - Content features suit new users and items without interaction history: [Zhang et al. (2025)](https://arxiv.org/pdf/2501.01945).
-- Beyond-accuracy qualities are rarely assessed in evaluation research, which motivates reporting exposure: [Bauer et al. (2023)](https://doi.org/10.1145/3629170).
+- Beyond-accuracy qualities are rarely assessed in evaluation research, which motivates reporting exposure: [Bauer et al. (2024)](https://doi.org/10.1145/3629170).
 - Catalogue coverage is used in work on popularity bias: [Klimashevskaia et al. (2024)](https://doi.org/10.1007/s11257-024-09406-0).
 
-The sample size, rating scale, 0.05 margin and 0.60 target are project decisions, not values taken from these sources.
+These points come from the [literature review](literature-review.md), which is based on abstracts and publication records; the full texts have not yet been read. The sample size, rating scale, 0.05 margin and 0.60 target are project decisions, not values taken from these sources.
 
 ## 9. Performance, Usability, and Reliability Measurements
 
@@ -318,10 +318,10 @@ The team may recommend a verification cycle complete when:
 
 | Acceptance criterion | Evidence in this document | Status |
 |---|---|---|
-| Test cases cover registration, authentication, interests, recommendations, events, and RSVP. | Section 4, TC-F01–TC-F15. | Defined; execution pending |
+| Test cases cover registration, authentication, interests, recommendations, events, and RSVP. | Section 4, TC-F01–TC-F16. | Defined; execution pending |
 | Each test case includes steps and an expected result. | Functional and security/integration case tables. | Defined; execution pending |
 | Metrics and measurement conditions are documented. | Sections 3, 7, 8, and 9. | Defined; measurement pending implementation |
 | Jaccard is the baseline and TF-IDF with cosine similarity is the candidate. | Section 8.1. | Defined; implementation/evaluation pending |
 | Precision@5 and Recall@5 are specified. | Section 8.3, with nDCG@5 and a worked example in Section 8.4. | Defined; evaluation pending |
 | No unmeasured results are presented as completed results. | Status labels throughout; Section 10. | No test outcomes claimed |
-| `docs/evaluation-plan.md` is created. | Save this file as `docs/evaluation-plan.md`. | File prepared; commit pending |
+| `docs/evaluation-plan.md` is created. | This file. | Done |
