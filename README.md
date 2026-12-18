@@ -38,7 +38,7 @@ The intended outcome is an integrated working web prototype with interest-aware 
 
 ## Preliminary MVP Scope
 
-The scope below follows `docs/proposal.md` in [IBS-6 / PR #4](https://github.com/NabievaUlzhan/interest-based-group-matching/pull/4). The proposal is **unmerged**, and its scope is **pending supervisor review**. The final scope will be determined after further research and consultation with the project supervisor.
+The scope below follows the [project proposal](docs/proposal.md) and is **pending supervisor approval**. The final scope will be determined after further research and consultation with the project supervisor.
 
 | Proposed MVP | Excluded from the first prototype |
 | --- | --- |
@@ -64,7 +64,7 @@ The [initial architecture](docs/architecture.md) also describes group joining an
 | Testing | Pytest, Postman (proposed; no executable test suite on `main`) |
 | Version Control | Git and GitHub (in use) |
 
-The application stack is **preliminary**, documented in the [initial architecture](docs/architecture.md) and the unmerged [technology comparison / PR #5](https://github.com/NabievaUlzhan/interest-based-group-matching/pull/5). It may be revised during requirements analysis and system design. Application dependencies and versions are not yet pinned in runnable project configuration.
+The application stack is **preliminary**, documented in the [initial architecture](docs/architecture.md) and the [technology comparison](docs/technology-comparison.md). It may be revised during requirements analysis and system design. Application dependencies and versions are not yet pinned in runnable project configuration.
 
 ## Team Members
 
@@ -78,79 +78,53 @@ Interviews, literature analysis, diagrams, documentation, reviews, and superviso
 
 ## Current Project Stage
 
-**Stage:** Research, planning, and preliminary system/UI design; application implementation pending.
+**Stage:** Research, planning, and preliminary system/UI design. Application implementation has not started on `main`.
 
-**Repository snapshot:** 24 October 2026, `origin/main` at `c2e0927` (merged [architecture PR #7](https://github.com/NabievaUlzhan/interest-based-group-matching/pull/7)). PR status is separate from supervisor approval or implementation status.
-
-| Status | Evidence and meaning |
+| Area | Status on 18 December 2026 |
 | --- | --- |
-| Completed and merged documentation | Existing project README, initial architecture description, and four Mermaid diagrams with SVG/PNG exports are on `main`. The design remains preliminary. |
-| Existing UI design | The Figma Design and Prototype links below open the existing UX file. It demonstrates preset fictional flows, not live authentication, persistent data, a working recommendation engine, or real event registration. |
-| Reviewed, open, and unmerged | Existing-systems comparison (#1), user flows (#2), proposal (#4), technology comparison (#5), risks/milestones (#6), prototype documentation/exports (#8), and interview documentation (#9) have approving GitHub reviews but are not on this `main` snapshot. See the documentation index. |
-| In review and unmerged | The evaluation plan is in open PR #10, with test execution pending implementation. Requirements are in open PR #12. Neither PR has a submitted review at this check. |
-| Proposed / not implemented | Frontend, backend, database migrations, recommendation implementation, executable tests, deployment, and measured evaluation results are not present on `main`. |
-
-Interview documentation remains a review artifact; this README does not independently verify interview records or claim validated research findings, usability results, or improved social outcomes.
+| Documentation | The documents listed below are merged into `main`. Merged does not mean approved by the supervisor. |
+| Literature review | 14 sources analysed from abstracts and publication records. The full texts have not yet been read. |
+| User research | Round one: four student interviews. Round two, requested by the supervisor: two organizers and one first-year student who moved from another city; an interview with a person from another country is still planned. |
+| Matching algorithm | TF-IDF with cosine similarity is planned, with Jaccard as the baseline. The evaluation protocol (dataset, relevance ratings, metrics and decision rule) is defined in the evaluation plan, Section 8. No evaluation has been run. |
+| UI design | A clickable Figma prototype exists. It uses fictional data and preset transitions. |
+| Application | Frontend, backend, database, automated tests, and deployment are not implemented. |
 
 ## Project Documentation
 
-### Directory Overview
-
-| Location | Purpose and availability in this `main` snapshot |
+| Document | Content |
 | --- | --- |
-| [docs/](docs/) | Exists; currently contains [architecture.md](docs/architecture.md). Other documents are listed separately as unmerged work below. |
-| [diagrams/](diagrams/) | Exists; editable Mermaid sources and [SVG/PNG exports](diagrams/exports/) for system context, use cases, components, and the initial ER model. |
-| `prototype/` | Not on `main`; UX documentation and 17 screen exports are submitted in [PR #8](https://github.com/NabievaUlzhan/interest-based-group-matching/pull/8). |
-| `tests/` | Not on `main`; intended location for future executable tests. No test results are available here. |
+| [Proposal](docs/proposal.md) | Problem, aim, objectives, and MVP scope |
+| [User interviews](docs/interviews.md) | Interview method, summaries of two rounds, results by assumption, and limitations |
+| [Interview guide](docs/interview-guide.md) | Questions and rules for the second interview round |
+| [Literature review](docs/literature-review.md) | Analysis of 14 research sources (abstract level) |
+| [Existing systems](docs/existing-systems.md) | Comparison of Meetup, Discord, BFF, and Eventbrite |
+| [Technology comparison](docs/technology-comparison.md) | Alternatives and reasons for the proposed stack |
+| [Requirements](docs/requirements.md) | Functional and non-functional requirements |
+| [User flows](docs/user-flows.md) | Main user journeys and UI requirements |
+| [Architecture](docs/architecture.md) | Components, data model, and security design |
+| [Evaluation plan](docs/evaluation-plan.md) | Functional tests and matching algorithm evaluation |
+| [Risks and milestones](docs/project-management.md) | Risk register and proposed schedule |
+| [Prototype documentation](prototype/README.md) | Screen inventory, walkthroughs, and exports |
+| [Branching workflow](docs/branching-workflow.md) | Team rules for branches, commits, and reviews |
 
-### Available on Main
-
-- [System architecture and initial data model](docs/architecture.md)
-
-| Diagram | Editable source | Readable exports |
+| Diagram | Editable source | Readable export |
 | --- | --- | --- |
-| System context | [Mermaid](diagrams/system-context.mmd) | [SVG](diagrams/exports/system-context.svg), [PNG](diagrams/exports/system-context.png) |
-| Use cases | [Mermaid](diagrams/use-case.mmd) | [SVG](diagrams/exports/use-case.svg), [PNG](diagrams/exports/use-case.png) |
-| Components | [Mermaid](diagrams/component.mmd) | [SVG](diagrams/exports/component.svg), [PNG](diagrams/exports/component.png) |
-| Entity relationships | [Mermaid](diagrams/er-diagram.mmd) | [SVG](diagrams/exports/er-diagram.svg), [PNG](diagrams/exports/er-diagram.png) |
-
-### Unmerged Documentation Index
-
-These links open actual branch files or PRs. They do not imply that the files exist on `main`, that the scope is approved, or that planned work has been implemented.
-
-| Document | Location outside `main` | Review status at this snapshot |
-| --- | --- | --- |
-| Project proposal and MVP scope | [docs/proposal.md](https://github.com/NabievaUlzhan/interest-based-group-matching/blob/IBS-6-project-proposal/docs/proposal.md) | [PR #4](https://github.com/NabievaUlzhan/interest-based-group-matching/pull/4): approved GitHub review, unmerged; supervisor scope review pending |
-| Existing-systems comparison | [docs/existing-systems.md](https://github.com/NabievaUlzhan/interest-based-group-matching/blob/IBS-10-existing-systems/docs/existing-systems.md) | [PR #1](https://github.com/NabievaUlzhan/interest-based-group-matching/pull/1): approved GitHub review, unmerged |
-| User flows and UI requirements | [docs/user-flows.md](https://github.com/NabievaUlzhan/interest-based-group-matching/blob/IBS-13-user-flows/docs/user-flows.md) | [PR #2](https://github.com/NabievaUlzhan/interest-based-group-matching/pull/2): approved GitHub reviews, unmerged; preliminary flows |
-| Technology comparison | [docs/technology-comparison.md](https://github.com/NabievaUlzhan/interest-based-group-matching/blob/IBS-7-technology-comparison/docs/technology-comparison.md) | [PR #5](https://github.com/NabievaUlzhan/interest-based-group-matching/pull/5): approved GitHub review, unmerged |
-| Risks and milestones | [docs/project-management.md](https://github.com/NabievaUlzhan/interest-based-group-matching/blob/IBS-5-project-risks/docs/project-management.md) | [PR #6](https://github.com/NabievaUlzhan/interest-based-group-matching/pull/6): approved GitHub review, unmerged; proposed dates require supervisor approval; resolution of earlier scope/tracking comments has not been independently confirmed |
-| User interviews | [docs/interviews.md](https://github.com/NabievaUlzhan/interest-based-group-matching/blob/IBS-1-user-interviews/docs/interviews.md) | [PR #9](https://github.com/NabievaUlzhan/interest-based-group-matching/pull/9): approved GitHub review, unmerged; original interview records require verification |
-| Functional and non-functional requirements | [docs/requieremenrs.md](https://github.com/NabievaUlzhan/interest-based-group-matching/blob/IBS-3-requirements/docs/requieremenrs.md) | [PR #12](https://github.com/NabievaUlzhan/interest-based-group-matching/pull/12): open, unmerged; filename spelling is as stored |
-| Verification and evaluation plan | [docs/evaluation-plan.md](https://github.com/NabievaUlzhan/interest-based-group-matching/blob/IBS-4-evaluation-plan/docs/evaluation-plan.md) | [PR #10](https://github.com/NabievaUlzhan/interest-based-group-matching/pull/10): open, unmerged; test execution pending implementation |
-| UX prototype documentation and screen exports | [prototype/README.md](https://github.com/NabievaUlzhan/interest-based-group-matching/blob/IBS-11-figma-prototype/prototype/README.md) | [PR #8](https://github.com/NabievaUlzhan/interest-based-group-matching/pull/8): approved GitHub review, unmerged |
-
-The architecture refers to `docs/requirements.md` and `docs/technology-comparison.md`; neither path exists on this `main` snapshot. Use the branch links above for the current drafts. No literature-review file is present on `main`.
+| System context | [Mermaid](diagrams/system-context.mmd) | [SVG](diagrams/exports/system-context.svg) |
+| Use cases | [Mermaid](diagrams/use-case.mmd) | [SVG](diagrams/exports/use-case.svg) |
+| Components | [Mermaid](diagrams/component.mmd) | [SVG](diagrams/exports/component.svg) |
+| Entity relationships | [Mermaid](diagrams/er-diagram.mmd) | [SVG](diagrams/exports/er-diagram.svg) |
 
 ## Figma Design and Prototype
 
 - [Figma Design — existing editable source](https://www.figma.com/design/rZJZOEB9oiLOJdmFGq1ZS6/Interest-Based-Social-Platform-%E2%80%94-UX-Prototype)
 - [Figma Prototype — start at Welcome](https://www.figma.com/proto/rZJZOEB9oiLOJdmFGq1ZS6/Interest-Based-Social-Platform-%E2%80%94-UX-Prototype?node-id=3-186&starting-point-node-id=3%3A186&scaling=scale-down&content-scaling=fixed)
-- [UX documentation and walkthroughs — unmerged IBS-11 branch](https://github.com/NabievaUlzhan/interest-based-group-matching/blob/IBS-11-figma-prototype/prototype/README.md)
+- [Prototype UX documentation, screen inventory, walkthroughs, and desktop exports](prototype/README.md)
 
 The file is titled **Interest-Based Social Platform — UX Prototype**, with **CommonGround** used as a working product name. Both Figma links were opened during README preparation on 24 October 2026. Access remains subject to the file owner's sharing permissions. The prototype uses fictional examples and preset screen transitions; it is a design demonstration, not a runnable application.
 
 ## Setup, Run, and Tests
 
 There is no runnable application code, dependency manifest, or executable test suite on this `main` snapshot. **Setup, execution, and testing instructions will be added after implementation**, when the actual prerequisites, configuration, commands, and test environment can be verified. Use the documentation and Figma links above to review the current project artifacts.
-
-### UX Prototype (IBS-11)
-
-The preliminary CommonGround prototype documents the main account, interest selection, group discovery, and offline event journeys.
-
-- [Editable Figma Design](https://www.figma.com/design/rZJZOEB9oiLOJdmFGq1ZS6/Interest-Based-Social-Platform-%E2%80%94-UX-Prototype)
-- [Clickable Figma Prototype](https://www.figma.com/proto/rZJZOEB9oiLOJdmFGq1ZS6/Interest-Based-Social-Platform-%E2%80%94-UX-Prototype?node-id=3-186&starting-point-node-id=3%3A186&scaling=scale-down&content-scaling=fixed)
-- [Prototype UX documentation, screen inventory, walkthroughs, and desktop exports](prototype/README.md)
 
 ## Project Management
 
@@ -167,8 +141,8 @@ GitHub is used for source code management, documentation, and team collaboration
 | --- | --- |
 | `docs/` | Project documentation |
 | `diagrams/` | Diagram sources and exports |
-| `prototype/` | Prototype source code |
-| `tests/` | Tests and test documentation |
+| `prototype/` | Prototype documentation and screen exports |
+| `tests/` | Reserved for automated tests; currently empty |
 
 ## Academic Information
 
