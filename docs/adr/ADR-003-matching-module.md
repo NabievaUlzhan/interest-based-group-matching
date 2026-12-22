@@ -1,6 +1,6 @@
 # ADR-003: Calculate suggestions on request, behind one function
 
-**Status:** proposed; team approval pending
+**Status:** accepted by the team on 23 December 2026
 **Requirements:** FR-06, NFR-02, NFR-08, BR-08, SC-2. **Risk:** RK-01
 
 ## Issue

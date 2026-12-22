@@ -1,6 +1,6 @@
 # ADR-002: Server-side sessions instead of JWT
 
-**Status:** proposed; replaces the JWT choice in the October `docs/architecture.md`; team approval pending
+**Status:** accepted by the team on 23 December 2026; replaces the JWT choice in the October `docs/architecture.md`
 **Requirements:** FR-02, FR-13, NFR-03. **Risk:** RK-04
 
 ## Issue

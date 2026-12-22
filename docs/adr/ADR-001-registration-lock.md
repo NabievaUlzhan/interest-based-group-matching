@@ -1,6 +1,6 @@
 # ADR-001: Lock the event row during registration
 
-**Status:** proposed, supported by the PoC on 23 December 2026; team approval pending
+**Status:** accepted by the team on 23 December 2026; supported by the PoC
 **Requirements:** FR-09, NFR-05, BR-02 to BR-05, SC-7. **Risk:** RK-03
 
 ## Issue
