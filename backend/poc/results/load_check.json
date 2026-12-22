@@ -1,0 +1,21 @@
+{
+  "users": 20,
+  "seconds": 20,
+  "requests": 18174,
+  "failed": 0,
+  "/api/groups": {
+    "p50_ms": 19.5,
+    "p95_ms": 26.0,
+    "max_ms": 68.3
+  },
+  "/api/groups/1": {
+    "p50_ms": 21.7,
+    "p95_ms": 29.0,
+    "max_ms": 74.3
+  },
+  "/api/events/1": {
+    "p50_ms": 22.6,
+    "p95_ms": 29.3,
+    "max_ms": 68.7
+  }
+}
