@@ -58,7 +58,7 @@ The [initial architecture](docs/architecture.md) also describes group joining an
 | Backend | Python, FastAPI, Pydantic |
 | Database | PostgreSQL |
 | Data access and migrations | SQLAlchemy, Alembic |
-| Authentication | JWT and Argon2 password hashing |
+| Authentication | Server-side sessions and Argon2 password hashing |
 | Group ranking | TF-IDF with cosine similarity; Jaccard as a baseline |
 | UI/UX Design | Figma (existing design and clickable prototype linked below) |
 | Testing | Pytest (in use), browser test (planned) |
