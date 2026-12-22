@@ -1,0 +1,101 @@
+{
+  "environment": {
+    "run_at": "2026-12-23T00:06:07+05:00",
+    "postgresql": "14.15 (Homebrew)",
+    "python": "3.12.12",
+    "system": "macOS-13.4-arm64-arm-64bit",
+    "cpu_count": 8
+  },
+  "settings": {
+    "rounds": 30,
+    "users": 50,
+    "capacity": 10,
+    "same_user_requests": 20
+  },
+  "summary": [
+    {
+      "scenario": "many_users",
+      "strategy": "no_lock",
+      "rounds": 30,
+      "requests": 1500,
+      "rounds_with_wrong_count": 30,
+      "rounds_overbooked": 30,
+      "worst_stored": 45,
+      "errors": 0,
+      "retries": 0,
+      "p50_ms": 32.7,
+      "p95_ms": 43.6,
+      "max_ms": 49.2
+    },
+    {
+      "scenario": "many_users",
+      "strategy": "row_lock",
+      "rounds": 30,
+      "requests": 1500,
+      "rounds_with_wrong_count": 0,
+      "rounds_overbooked": 0,
+      "worst_stored": 10,
+      "errors": 0,
+      "retries": 0,
+      "p50_ms": 18.5,
+      "p95_ms": 28.0,
+      "max_ms": 43.3
+    },
+    {
+      "scenario": "many_users",
+      "strategy": "serializable",
+      "rounds": 30,
+      "requests": 1500,
+      "rounds_with_wrong_count": 0,
+      "rounds_overbooked": 0,
+      "worst_stored": 10,
+      "errors": 0,
+      "retries": 7559,
+      "p50_ms": 266.1,
+      "p95_ms": 293.5,
+      "max_ms": 308.0
+    },
+    {
+      "scenario": "same_user",
+      "strategy": "no_lock",
+      "rounds": 30,
+      "requests": 600,
+      "rounds_with_wrong_count": 0,
+      "rounds_overbooked": 0,
+      "worst_stored": 1,
+      "errors": 518,
+      "retries": 0,
+      "p50_ms": 12.7,
+      "p95_ms": 30.4,
+      "max_ms": 41.8
+    },
+    {
+      "scenario": "same_user",
+      "strategy": "row_lock",
+      "rounds": 30,
+      "requests": 600,
+      "rounds_with_wrong_count": 0,
+      "rounds_overbooked": 0,
+      "worst_stored": 1,
+      "errors": 0,
+      "retries": 0,
+      "p50_ms": 5.6,
+      "p95_ms": 8.5,
+      "max_ms": 22.1
+    },
+    {
+      "scenario": "same_user",
+      "strategy": "serializable",
+      "rounds": 30,
+      "requests": 600,
+      "rounds_with_wrong_count": 0,
+      "rounds_overbooked": 0,
+      "worst_stored": 1,
+      "errors": 0,
+      "retries": 570,
+      "p50_ms": 23.0,
+      "p95_ms": 39.3,
+      "max_ms": 42.3
+    }
+  ]
+}
