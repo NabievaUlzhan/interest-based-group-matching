@@ -1,0 +1,20 @@
+flowchart TB
+    web["<b>Web client</b> · React, TypeScript<br/>account, interests, groups, event, my activities"]
+    subgraph api ["Backend · one FastAPI application (modular monolith)"]
+        main["<b>main</b> + <b>schemas</b><br/>REST endpoints, input checks, public data formats"]
+        auth["<b>auth</b><br/>Argon2, server-side sessions"]
+        match["<b>matching</b><br/>Jaccard, TF-IDF behind suggest()"]
+        reg["<b>registration</b><br/>event lock, capacity, cancel"]
+        models["<b>models</b> · SQLAlchemy"]
+    end
+    db[("PostgreSQL<br/>constraints and row locks")]
+    mig["Alembic migrations"]
+    web -- "JSON over HTTPS, /api,<br/>HttpOnly session cookie" --> main
+    main --> auth
+    main --> match
+    main --> reg
+    main --> models
+    auth --> models
+    reg --> models
+    models --> db
+    mig --> db

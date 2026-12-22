@@ -1,0 +1,12 @@
+flowchart LR
+    guest(["<b>Guest</b><br/>looks at groups and events"])
+    user(["<b>Registered user</b><br/>chooses interests, registers for events"])
+    org(["<b>Organizer</b><br/>a registered user who owns an event"])
+    sys["<b>Interest group platform</b><br/>web application and database"]
+    outside["Telegram, Google Forms, e-mail<br/>(no integration in the MVP)"]
+    guest --> sys
+    user --> sys
+    org --> sys
+    sys -.- outside
+    style sys fill:#1f5c4a,color:#fff
+    style outside stroke-dasharray: 5 5

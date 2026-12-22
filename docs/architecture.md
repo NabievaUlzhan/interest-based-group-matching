@@ -1,5 +1,7 @@
 # System Architecture
 
+> **Updated in December 2026** by the [decision records](adr/) and the [current diagrams](../diagrams/design/): server-side sessions replace JWT, every event belongs to a group, and joining a group is not implemented. The text below is the October design.
+
 **Project:** Interest-Based Social Platform (platform for interest-based group matching and offline social activities)
 
 This document describes the system architecture and the initial data model. Requirement IDs (FR-xx, NFR-xx) refer to `docs/requirements.md`. The technology stack (React + TypeScript, FastAPI, PostgreSQL) follows `docs/technology-comparison.md`. Requirements and stack are still preliminary until reviewed by the supervisor, so this design may change.

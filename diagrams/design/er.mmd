@@ -1,0 +1,53 @@
+erDiagram
+    USERS ||--o{ SESSIONS : "logs in"
+    USERS ||--o{ USER_INTERESTS : "chooses"
+    INTERESTS ||--o{ USER_INTERESTS : ""
+    INTERESTS ||--o{ GROUP_INTERESTS : ""
+    GROUPS ||--o{ GROUP_INTERESTS : "tagged"
+    GROUPS ||--o{ EVENTS : "hosts"
+    USERS ||--o{ EVENTS : "organizes"
+    USERS ||--o{ REGISTRATIONS : ""
+    EVENTS ||--o{ REGISTRATIONS : ""
+    USERS {
+        int id PK
+        string email UK "never public"
+        string password_hash "Argon2id"
+        string display_name
+    }
+    SESSIONS {
+        string token_hash PK "SHA-256"
+        int user_id FK
+        datetime expires_at
+    }
+    GROUPS {
+        int id PK
+        string title
+        text description
+    }
+    INTERESTS {
+        int id PK
+        string name UK
+    }
+    USER_INTERESTS {
+        int user_id PK
+        int interest_id PK
+    }
+    GROUP_INTERESTS {
+        int group_id PK
+        int interest_id PK
+    }
+    EVENTS {
+        int id PK
+        int group_id FK
+        int organizer_id FK
+        string title
+        datetime start_at "with time zone"
+        string location
+        int capacity "empty or above 0"
+    }
+    REGISTRATIONS {
+        int user_id PK
+        int event_id PK
+        string status "registered or cancelled"
+        datetime cancelled_at
+    }

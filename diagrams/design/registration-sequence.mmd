@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant A as User A
+    participant B as User B
+    participant API as Backend
+    participant DB as PostgreSQL
+    Note over A,DB: one place left
+    A->>API: PUT /api/events/7/registration
+    B->>API: PUT /api/events/7/registration
+    API->>DB: A: SELECT event 7 FOR UPDATE
+    API->>DB: B: SELECT event 7 FOR UPDATE (waits)
+    API->>DB: A: count, insert, COMMIT
+    DB-->>API: lock is given to B
+    API-->>A: 200 registered
+    API->>DB: B: count again, event is full
+    API-->>B: 409 event_full

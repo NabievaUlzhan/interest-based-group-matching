@@ -1,0 +1,12 @@
+flowchart LR
+    browser["Browser<br/>phone or computer"]
+    subgraph vps ["One virtual server in Kazakhstan (planned)"]
+        proxy["Reverse proxy<br/>HTTPS, static React files"]
+        app["Uvicorn + FastAPI<br/>not public"]
+        pg[("PostgreSQL<br/>not public")]
+        bak["Daily backup<br/>encrypted, 7 days"]
+    end
+    browser -- "HTTPS 443" --> proxy
+    proxy -- "/api" --> app
+    app --> pg
+    pg --> bak
