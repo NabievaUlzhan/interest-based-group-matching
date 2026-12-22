@@ -61,10 +61,10 @@ The [initial architecture](docs/architecture.md) also describes group joining an
 | Authentication | JWT and Argon2 password hashing |
 | Group ranking | TF-IDF with cosine similarity; Jaccard as a baseline |
 | UI/UX Design | Figma (existing design and clickable prototype linked below) |
-| Testing | Pytest, Postman (proposed; no executable test suite on `main`) |
+| Testing | Pytest (in use), browser test (planned) |
 | Version Control | Git and GitHub (in use) |
 
-The application stack is **preliminary**, documented in the [initial architecture](docs/architecture.md) and the [technology comparison](docs/technology-comparison.md). It may be revised during requirements analysis and system design. Application dependencies and versions are not yet pinned in runnable project configuration.
+The stack is justified in the [technology comparison](docs/technology-comparison.md). Versions are fixed in `backend/requirements.txt` and `frontend/package-lock.json`.
 
 ## Team Members
 
@@ -78,21 +78,22 @@ Interviews, literature analysis, diagrams, documentation, reviews, and superviso
 
 ## Current Project Stage
 
-**Stage:** Research, planning, and preliminary system/UI design. Application implementation has not started on `main`.
+**Stage:** Design finished for review; the core journey (interests → suggested groups → event → registration) works on demo data.
 
-| Area | Status on 18 December 2026 |
+| Area | Status on 23 December 2026 |
 | --- | --- |
 | Documentation | The documents listed below are merged into `main`. Merged does not mean approved by the supervisor. |
 | Literature review | 14 sources analysed from abstracts and publication records. The full texts have not yet been read. |
 | User research | Round one: four student interviews. Round two, requested by the supervisor: two organizers and one first-year student who moved from another city; an interview with a person from another country is still planned. |
 | Matching algorithm | TF-IDF with cosine similarity is planned, with Jaccard as the baseline. The evaluation protocol (dataset, relevance ratings, metrics and decision rule) is defined in the evaluation plan, Section 8. No evaluation has been run. |
 | UI design | A clickable Figma prototype exists. It uses fictional data and preset transitions. |
-| Application | Frontend, backend, database, automated tests, and deployment are not implemented. |
+| Application | First version of the backend, web client, database schema and 27 automated tests. Event creation, profile editing, group filter, consent and deployment are not implemented. |
 
 ## Project Documentation
 
 | Document | Content |
 | --- | --- |
+| [Decision records](docs/adr/) | Registration lock, sessions, matching module |
 | [Proposal](docs/proposal.md) | Problem, aim, objectives, and MVP scope |
 | [User interviews](docs/interviews.md) | Interview method, summaries of two rounds, results by assumption, and limitations |
 | [Interview guide](docs/interview-guide.md) | Questions and rules for the second interview round |
@@ -114,6 +115,8 @@ Interviews, literature analysis, diagrams, documentation, reviews, and superviso
 | Components | [Mermaid](diagrams/component.mmd) | [SVG](diagrams/exports/component.svg) |
 | Entity relationships | [Mermaid](diagrams/er-diagram.mmd) | [SVG](diagrams/exports/er-diagram.svg) |
 
+The diagrams above show the October design. The design of the current code is in [diagrams/design](diagrams/design/).
+
 ## Figma Design and Prototype
 
 - [Figma Design — existing editable source](https://www.figma.com/design/rZJZOEB9oiLOJdmFGq1ZS6/Interest-Based-Social-Platform-%E2%80%94-UX-Prototype)
@@ -124,7 +127,7 @@ The file is titled **Interest-Based Social Platform — UX Prototype**, with **C
 
 ## Setup, Run, and Tests
 
-There is no runnable application code, dependency manifest, or executable test suite on this `main` snapshot. **Setup, execution, and testing instructions will be added after implementation**, when the actual prerequisites, configuration, commands, and test environment can be verified. Use the documentation and Figma links above to review the current project artifacts.
+See the [backend README](backend/README.md) for the database, installation, tests, web client and proof of concept.
 
 ## Project Management
 
@@ -142,7 +145,8 @@ GitHub is used for source code management, documentation, and team collaboration
 | `docs/` | Project documentation |
 | `diagrams/` | Diagram sources and exports |
 | `prototype/` | Prototype documentation and screen exports |
-| `tests/` | Reserved for automated tests; currently empty |
+| `backend/` | FastAPI application, migrations, automated tests (`backend/tests/`) and proof of concept (`backend/poc/`) |
+| `frontend/` | React and TypeScript web client |
 
 ## Academic Information
 
