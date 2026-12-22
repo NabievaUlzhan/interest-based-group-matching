@@ -1,0 +1,14 @@
+# PostgreSQL for local development. The password is for this local container only.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ibs
+      POSTGRES_PASSWORD: ibs
+      POSTGRES_DB: ibs
+    ports: ["127.0.0.1:55432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+volumes:
+  pgdata:
